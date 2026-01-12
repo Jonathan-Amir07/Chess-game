@@ -1,0 +1,63 @@
+@startuml
+
+' --- Landscape Orientation Setting ---
+left to right direction
+
+' --- Visual Styling ---
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+
+title Project Class Diagram (MVC Architecture)
+
+' --- Package: Core Logic ---
+package "src" {
+
+    class MainClass {
+        +main(args: String[])
+        +start()
+    }
+
+    class Controller {
+        -model: Model
+        +handleInput()
+        +updateView()
+    }
+
+    class Model {
+        -data: Object
+        +processData()
+        +getState()
+        +setState()
+    }
+
+    note bottom of Model
+      Contains business logic
+      and data structures
+    end note
+}
+
+' --- Package: Utilities ---
+package "utils" {
+    class HelperUtils {
+        {static} +formatData()
+        {static} +calculateMetric()
+    }
+}
+
+' --- Relationships ---
+
+' Main initializes Controller
+MainClass ..> Controller : creates >
+
+' Controller manipulates Model
+Controller --> Model : manages >
+
+' Controller uses Utils
+Controller ..> HelperUtils : uses >
+
+' Model might use Utils as well
+Model ..> HelperUtils : uses >
+
+@enduml

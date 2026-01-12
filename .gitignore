@@ -1,0 +1,60 @@
+# --- General OS Files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Build / Compiled Output ---
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+target/
+build/
+dist/
+bin/
+
+# C/C++
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.app
+
+# --- IDE Specific Files ---
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Visual Studio / VS Code
+.vscode/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+Debug/
+Release/
+x64/
+x86/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# --- Logs & Temp ---
+*.log
+*.tmp
+*.bak
+*.swp
